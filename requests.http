@@ -1,0 +1,87 @@
+### Food Delivery API - REST Client Requests
+### Use with VS Code REST Client extension or similar tools
+
+@host = http://localhost:5000
+
+### CREATE - Add a new food item
+POST {{host}}/foods
+Content-Type: application/json
+
+{
+  "name": "Chicken Biryani",
+  "category": "Indian",
+  "price": 250,
+  "isAvailable": true
+}
+
+### CREATE - Another food item
+POST {{host}}/foods
+Content-Type: application/json
+
+{
+  "name": "Margherita Pizza",
+  "category": "Italian",
+  "price": 400
+}
+
+### CREATE - Food item with isAvailable false
+POST {{host}}/foods
+Content-Type: application/json
+
+{
+  "name": "Pad Thai",
+  "category": "Thai",
+  "price": 300,
+  "isAvailable": false
+}
+
+### GET - All food items
+GET {{host}}/foods
+
+### GET - All available food items (BONUS)
+GET {{host}}/foods/available
+
+### GET - Specific food item by ID (replace with actual ID)
+GET {{host}}/foods/663d1234567890abcdef1234
+
+### UPDATE - Update a food item (replace with actual ID)
+PUT {{host}}/foods/663d1234567890abcdef1234
+Content-Type: application/json
+
+{
+  "price": 300,
+  "isAvailable": false
+}
+
+### DELETE - Delete a food item (replace with actual ID)
+DELETE {{host}}/foods/663d1234567890abcdef1234
+
+### CREATE - Missing required field (should fail)
+POST {{host}}/foods
+Content-Type: application/json
+
+{
+  "name": "Samosa",
+  "price": 50
+}
+
+### CREATE - Invalid price (should fail)
+POST {{host}}/foods
+Content-Type: application/json
+
+{
+  "name": "Spring Roll",
+  "category": "Asian",
+  "price": -100
+}
+
+### GET - Invalid ID format (should fail)
+GET {{host}}/foods/invalid-id
+
+### UPDATE - Non-existent food (should fail)
+PUT {{host}}/foods/000000000000000000000000
+Content-Type: application/json
+
+{
+  "price": 500
+}
